@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Rabie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0906;
+    --gold:#f0a83c;
+    --gold-bright:#ffc266;
+    --green:#1f6b45;
+    --green-bright:#2f8f5c;
+    --cream:#f4ead9;
+    --muted:#a89577;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+  }
+
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(240,168,60,0.14), transparent 60%),
+      radial-gradient(ellipse 700px 400px at 90% 30%, rgba(31,107,69,0.10), transparent 60%),
+      var(--bg);
+    display:flex;
+    justify-content:center;
+    padding:48px 20px 80px;
+  }
+
+  .page{
+    width:100%;
+    max-width:440px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ---- Portrait ring ---- */
+  .ring-wrap{
+    position:relative;
+    width:220px;
+    height:220px;
+    margin-bottom:26px;
+  }
+
+  .ring-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    background:conic-gradient(from 180deg, var(--gold-bright), var(--gold) 30%, #7a4f14 55%, var(--gold) 75%, var(--gold-bright));
+    filter:blur(0.5px);
+    animation:spin 14s linear infinite;
+  }
+
+  .ring-wrap::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border-radius:50%;
+    box-shadow:0 0 40px 6px rgba(240,168,60,0.35);
+    pointer-events:none;
+  }
+
+  @keyframes spin{
+    to{transform:rotate(360deg);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .ring-wrap::before{animation:none;}
+  }
+
+  .portrait{
+    position:absolute;
+    inset:6px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#000;
+    border:3px solid var(--bg);
+  }
+
+  .portrait img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 18%;
+  }
+
+  /* ---- Name & title ---- */
+  .name{
+    font-family:'Anton',sans-serif;
+    letter-spacing:1px;
+    font-size:30px;
+    color:var(--cream);
+    text-transform:uppercase;
+    text-align:center;
+  }
+
+  .name span{color:var(--gold-bright);}
+
+  .subtitle{
+    margin-top:6px;
+    font-size:14px;
+    color:var(--muted);
+    letter-spacing:0.5px;
+    text-align:center;
+  }
+
+  .bio-desc{
+    margin-top:10px;
+    font-size:12.5px;
+    line-height:1.5;
+    color:var(--muted);
+    text-align:center;
+    max-width:320px;
+  }
+
+  /* ---- Roles row ---- */
+  .roles{
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
+    gap:0;
+    margin:32px 0 8px;
+    width:100%;
+  }
+
+  .role{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    padding:0 8px;
+    position:relative;
+  }
+
+  .role:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top:6px;
+    bottom:6px;
+    left:0;
+    width:1px;
+    background:linear-gradient(180deg, transparent, rgba(240,168,60,0.4), transparent);
+  }
+
+  html[dir="rtl"] .role:not(:last-child)::after{
+    left:auto;
+    right:0;
+  }
+
+  .role svg{
+    width:30px;
+    height:30px;
+    color:var(--gold);
+  }
+
+  .role .ar{
+    font-size:13px;
+    font-weight:700;
+    color:var(--cream);
+  }
+
+  .role .en{
+    font-family:'Oswald',sans-serif;
+    font-size:9.5px;
+    letter-spacing:1.5px;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+
+  /* ---- Divider ---- */
+  .hairline{
+    width:100%;
+    height:1px;
+    margin:34px 0 28px;
+    background:linear-gradient(90deg, transparent, rgba(240,168,60,0.5), transparent);
+  }
+
+  /* ---- Links ---- */
+  .links{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .link-btn{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    padding:16px 18px;
+    background:linear-gradient(180deg, #16140f, #0f0d09);
+    border:1px solid rgba(240,168,60,0.28);
+    border-radius:14px;
+    text-decoration:none;
+    color:var(--cream);
+    font-weight:700;
+    font-size:16px;
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  .link-btn:hover, .link-btn:focus-visible{
+    transform:translateY(-2px);
+    border-color:var(--gold-bright);
+    box-shadow:0 8px 24px -8px rgba(240,168,60,0.45);
+    background:linear-gradient(180deg, #1b1811, #100e09);
+    outline:none;
+  }
+
+  .link-icon{
+    width:38px;
+    height:38px;
+    flex:none;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 60%, #7a4f14);
+    color:#0a0906;
+  }
+
+  .link-icon svg{width:19px;height:19px;}
+
+  .link-icon.green{
+    background:radial-gradient(circle at 30% 30%, var(--green-bright), var(--green) 70%, #0d3320);
+    color:#eafff2;
+  }
+
+  .link-label{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+  }
+
+  .link-label .main{
+    font-size:15.5px;
+  }
+
+  .link-label .sub{
+    font-family:'Oswald',sans-serif;
+    font-size:10.5px;
+    letter-spacing:1px;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  .arrow{
+    color:var(--gold);
+    flex:none;
+    opacity:.7;
+  }
+
+  html[dir="rtl"] .arrow svg{
+    transform:scaleX(-1);
+  }
+
+  footer{
+    margin-top:44px;
+    font-size:11px;
+    letter-spacing:1.5px;
+    color:#5c513c;
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+  }
+
+  /* ---- Portfolio sections ---- */
+  .section-title{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:6px 0 16px;
+  }
+
+  .section-title .badge{
+    width:34px;
+    height:34px;
+    flex:none;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 65%, #7a4f14);
+    color:#0a0906;
+  }
+
+  .section-title .badge svg{width:18px;height:18px;}
+
+  .section-title h2{
+    font-family:'Anton',sans-serif;
+    font-size:19px;
+    letter-spacing:0.5px;
+    color:var(--cream);
+    text-transform:uppercase;
+  }
+
+  .section-title span.en-tag{
+    font-family:'Oswald',sans-serif;
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-inline-start:auto;
+  }
+
+  .portfolio{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .video-card{
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    background:linear-gradient(180deg, #16140f, #0f0d09);
+    border:1px solid rgba(240,168,60,0.28);
+  }
+
+  .video-card video{
+    width:100%;
+    display:block;
+    max-height:520px;
+    background:#000;
+  }
+
+  .video-card iframe{
+    width:100%;
+    height:520px;
+    display:block;
+    border:0;
+    background:#000;
+  }
+
+  .video-card iframe.tt{
+    height:740px;
+  }
+
+  .video-card .caption{
+    padding:12px 16px;
+  }
+
+  .video-card .caption .cap-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--cream);
+  }
+
+  .video-card .caption .cap-services{
+    margin-top:4px;
+    font-size:11px;
+    font-family:'Oswald',sans-serif;
+    letter-spacing:0.4px;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+
+  .placeholder-card{
+    width:100%;
+    border-radius:16px;
+    border:1.5px dashed rgba(240,168,60,0.35);
+    padding:26px 16px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  .section-gap{
+    height:8px;
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ring-wrap">
+    <div class="portrait">
+      <img src="profile.png" alt="Mohamed Rabie">
+    </div>
+  </div>
+
+  <h1 class="name">MOHAMED <span>RABIE</span></h1>
+  <p class="subtitle">Video Editor • AI Video Creator • Graphic Designer</p>
+  <p class="bio-desc">I create engaging videos, ads &amp; AI-powered visual content.</p>
+
+  <div class="roles">
+    <div class="role">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M3 7l3-4h4l-2 4M11 7l3-4h4l-2 4"/><path d="M10.5 11.5l4 2.5-4 2.5z"/></svg>
+      <span class="ar">فيديو إديتور</span>
+      <span class="en">Video Editor</span>
+    </div>
+    <div class="role">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a5 5 0 00-5 5c0 1.5.6 2.4 1.3 3.2.6.7 1 1.2 1 2.3v1a1 1 0 001 1h3.4a1 1 0 001-1v-1c0-1.1.4-1.6 1-2.3.7-.8 1.3-1.7 1.3-3.2a5 5 0 00-5-5z"/><path d="M9.5 18.5h5M10 21h4"/></svg>
+      <span class="ar">صانع محتوى AI</span>
+      <span class="en">AI Video Creator</span>
+    </div>
+    <div class="role">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.5 3.5l6 6-11 11H3.5v-6z"/><circle cx="17" cy="7" r="1.4" fill="currentColor" stroke="none"/></svg>
+      <span class="ar">جرافيك ديزاينر</span>
+      <span class="en">Graphic Designer</span>
+    </div>
+  </div>
+
+  <div class="hairline"></div>
+
+  <div class="links">
+
+    <a class="link-btn" href="https://wa.me/201281342814" target="_blank" rel="noopener">
+      <span class="link-icon green">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </span>
+      <span class="link-label">
+        <span class="main">واتساب</span>
+        <span class="sub">WhatsApp</span>
+      </span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="link-btn" href="https://www.instagram.com/rabie_editor?igsh=MTJpY201am5sdGRjcQ==" target="_blank" rel="noopener">
+      <span class="link-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="link-label">
+        <span class="main">إنستجرام</span>
+        <span class="sub">Instagram</span>
+      </span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="link-btn" href="https://www.facebook.com/share/1DEARMb8jg/" target="_blank" rel="noopener">
+      <span class="link-icon green">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.9h2.6l.4-3.1h-3V8.1c0-.9.2-1.5 1.6-1.5h1.6V3.8C16.4 3.7 15.4 3.6 14.3 3.6c-2.4 0-4 1.5-4 4.1v2.3H7.7v3.1h2.6V21h3.2z"/></svg>
+      </span>
+      <span class="link-label">
+        <span class="main">فيسبوك</span>
+        <span class="sub">Facebook</span>
+      </span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="link-btn" href="https://www.tiktok.com/@mohamed7rabiegmail.com?_r=1&_t=ZS-98kXXxxzSpY" target="_blank" rel="noopener">
+      <span class="link-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.8 4.4 4v2.8c-1.5.1-2.9-.4-4.4-1.3v6.4c0 3.6-2.9 5.6-5.9 5.1-2.4-.4-4.1-2.5-4.1-4.9 0-2.9 2.5-5.1 5.5-4.8v2.9c-1.3-.3-2.5.6-2.5 1.9 0 1.1.9 2 2 2 1.3 0 2.3-1 2.3-2.4V3h2.7z"/></svg>
+      </span>
+      <span class="link-label">
+        <span class="main">تيك توك</span>
+        <span class="sub">TikTok</span>
+      </span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="link-btn" href="https://youtube.com/@morabie-99?si=yzGfRo7fOt1GyIXc" target="_blank" rel="noopener">
+      <span class="link-icon green">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2s-.2-1.5-.8-2.1c-.8-.8-1.7-.8-2.1-.9C15.9 4 12 4 12 4h0s-3.9 0-6.7.2c-.4.1-1.3.1-2.1.9-.6.6-.8 2.1-.8 2.1S2.2 9 2.2 10.8v1.4C2.2 14 2.4 15.8 2.4 15.8s.2 1.5.8 2.1c.8.8 1.8.8 2.3.9 1.7.1 6.5.2 6.5.2s3.9 0 6.7-.2c.4 0 1.3-.1 2.1-.9.6-.6.8-2.1.8-2.1s.2-1.8.2-3.6v-1.4c0-1.8-.2-3.6-.2-3.6zM9.9 14.6V8.9l5.4 2.9-5.4 2.8z"/></svg>
+      </span>
+      <span class="link-label">
+        <span class="main">يوتيوب</span>
+        <span class="sub">YouTube</span>
+      </span>
+      <span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+  </div>
+
+  <div class="hairline"></div>
+
+  <!-- Editing Portfolio -->
+  <div class="section-title">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M2.5 6l3-4h4l-2 4M9.5 6l3-4h4l-2 4"/></svg>
+    </span>
+    <h2>مونتاج</h2>
+    <span class="en-tag">Editing</span>
+  </div>
+
+  <div class="portfolio">
+    <div class="video-card">
+      <video controls preload="metadata" playsinline poster="">
+        <source src="videos/editing-1.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">Dental Clinic Ad</div>
+        <div class="cap-services">Editing • Captions • Motion Graphics</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/editing-3.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">Social Media Video</div>
+        <div class="cap-services">Editing • Captions • Motion Graphics</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/editing-2.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">Talking Head Edit</div>
+        <div class="cap-services">Editing • Captions</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe class="tt" src="https://www.tiktok.com/embed/v2/7692441768100498708" title="COLOUR GRADING" loading="lazy" allow="fullscreen; encrypted-media" allowfullscreen></iframe>
+      <div class="caption">
+        <div class="cap-title">COLOUR GRADING</div>
+        <div class="cap-services">Color Grading</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/43JAd5ieI8U?rel=0&amp;playsinline=1" title="مونتاج ريلز" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div class="caption">
+        <div class="cap-title">مونتاج ريلز</div>
+        <div class="cap-services">Editing</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-gap"></div>
+
+  <!-- AI Video Portfolio -->
+  <div class="section-title">
+    <span class="badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a5 5 0 00-5 5c0 1.5.6 2.4 1.3 3.2.6.7 1 1.2 1 2.3v1a1 1 0 001 1h3.4a1 1 0 001-1v-1c0-1.1.4-1.6 1-2.3.7-.8 1.3-1.7 1.3-3.2a5 5 0 00-5-5z"/><path d="M9.5 18.5h5M10 21h4"/></svg>
+    </span>
+    <h2>فيديوهات AI</h2>
+    <span class="en-tag">AI Video</span>
+  </div>
+
+  <div class="portfolio">
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/ai-4.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">AI Cinematic Trailer</div>
+        <div class="cap-services">AI Generation • Video Editing • Sound Design</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/ai-2.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">Cinematic AI Video</div>
+        <div class="cap-services">AI Generation • Video Editing • Sound Design</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/ai-1.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">AI Product Commercial</div>
+        <div class="cap-services">AI Generation • Video Editing • Voice Over</div>
+      </div>
+    </div>
+    <div class="video-card">
+      <video controls preload="metadata" playsinline>
+        <source src="videos/ai-3.mp4" type="video/mp4">
+        متصفحك لا يدعم تشغيل الفيديو.
+      </video>
+      <div class="caption">
+        <div class="cap-title">AI Medical Commercial</div>
+        <div class="cap-services">AI Generation • Video Editing • Voice Over</div>
+      </div>
+    </div>
+  </div>
+
+
+  <footer>MOHAMED RABIE — 2026</footer>
+
+</div>
+</body>
+</html>
